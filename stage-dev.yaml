@@ -1,0 +1,16 @@
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Stage
+metadata:
+  name: dev
+  namespace: kargo
+spec:
+  project: nginx
+  warehouse: nginx-ecr
+  promotionMechanisms:
+    gitRepoUpdates:
+      - repoURL: https://github.com/Vaishnavisousuddi/nginx-helm.git
+        writeBranch: main
+        helm:
+          images:
+            - image: nginx-sample
+              valuesPath: nginx/values-dev.yaml

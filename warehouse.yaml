@@ -1,0 +1,10 @@
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Warehouse
+metadata:
+  name: nginx-ecr
+  namespace: kargo
+spec:
+  project: nginx
+  subscriptions:
+    - image:
+        repoURL: 620360465576.dkr.ecr.us-east-1.amazonaws.com/nginx-sample
